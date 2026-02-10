@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY PROMISE DAY! | Adarsh's Eternal Vows to Shaniya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@700&family=Caveat:wght@700&family=Great+Vibes&family=Pacifico&family=Yellowtail&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        /* ========== CSS RESET & VARIABLES ========== */
+        :root {
+            --primary: #FF3366;
+            --primary-light: #FF6699;
+            --primary-dark: #CC0044;
+            --secondary: #6B21A8;
+            --accent: #FFD166;
+            --dark: #0F0F23;
+            --darker: #090914;
+            --light: #F8FAFC;
+            --gray: #2D3748;
+            --gray-light: #4A5568;
+            --success: #10B981;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--accent) 0%, #FF9E6D 100%);
+            --gradient-dark: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        /* ========== BACKGROUND LAYERS ========== */
+        .background-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: var(--gradient-dark);
+        }
+        
+        .background-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            z-index: -2;
+            opacity: 0.1;
+        }
+        
+        .background-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 51, 102, 0.15) 0%, transparent 50%);
+            z-index: -2;
+            filter: blur(60px);
+            animation: glowPulse 8s infinite alternate;
+        }
+        
+        @keyframes glowPulse {
+            0% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        /* ========== FLOATING ELEMENTS ========== */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: var(--primary);
+            opacity: 0;
+            animation: floatUp 20s linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* ========== HANDWRITTEN LETTER NOTIFICATION ========== */
+        .letter-notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 380px;
+            max-width: calc(100vw - 48px);
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFF0E6 100%);
+            border-radius: 20px 8px 20px 8px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 51, 102, 0.2),
+                0 0 40px rgba(255, 51, 102, 0.2);
+            overflow: hidden;
+            transform: translateX(500px);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .letter-notification.show {
+            transform: translateX(0);
+        }
+        
+        .letter-notification-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .letter-notification-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .letter-notification-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-normal);
+        }
+        
+        .letter-notification-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .letter-notification-body {
+            padding: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff3366' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .letter-notification-content {
+            font-family: 'Yellowtail', cursive;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #5A3D2B;
+            margin-bottom: 20px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        
+        .letter-notification-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: right;
+            border-top: 1px dashed rgba(255, 51, 102, 0.3);
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+        
+        .letter-notification-footer {
+            padding: 16px 30px;
+            background: rgba(255, 51, 102, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 51, 102, 0.1);
+        }
+        
+        .letter-notification-date {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .letter-notification-save {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-normal);
+        }
+        
+        .letter-notification-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3);
+        }
+        
+        /* ========== MAIN CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ========== HEADER ========== */
+        .header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 24px;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: badgePulse 2s infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .header-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+        
+        /* ========== PROMISE DAY BANNER ========== */
+        .promise-day-banner {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promise-day-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        
+        .banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .banner-text h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .banner-date {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .date-item {
+            text-align: center;
+            padding: 16px;
+            min-width: 100px;
+        }
+        
+        .date-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .date-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ========== MAIN LAYOUT ========== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        /* ========== LOVE CARD ========== */
+        .love-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-normal);
+        }
+        
+        .love-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .love-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition-normal);
+            z-index: -1;
+        }
+        
+        .love-card:hover::after {
+            opacity: 0.1;
+        }
+        
+        .animated-heart {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 32px;
+            position: relative;
+        }
+        
+        .heart-main {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            clip-path: polygon(50% 15%, 80% 0%, 100% 35%, 50% 100%, 0% 35%, 20% 0%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .heart-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            background: var(--primary);
+            filter: blur(20px);
+            opacity: 0.5;
+            clip-path: polygon(50% 15%, 80% 0%, 100% 35%, 50% 100%, 0% 35%, 20% 0%);
+            z-index: -1;
+        }
+        
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        /* ========== STATS GRID ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition-normal);
+        }
+        
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ========== PROMISE GENERATOR ========== */
+        .promise-generator {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+        
+        .generator-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .generator-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .generator-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .promise-input {
+            width: 100%;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            color: white;
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            resize: none;
+            transition: var(--transition-normal);
+            margin-bottom: 24px;
+        }
+        
+        .promise-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .promise-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--radius-full);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .btn-primary:hover::after {
+            animation: shine 1s ease;
+        }
+        
+        @keyframes shine {
+            to { transform: translateX(100%); }
+        }
+        
+        /* ========== LETTERS SECTION ========== */
+        .letters-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ========== LETTERS GRID ========== */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .letter-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .letter-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-normal);
+        }
+        
+        .letter-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .letter-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        
+        .letter-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: white;
+        }
+        
+        .letter-preview {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .letter-meta {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+        
+        /* ========== MODAL ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(60px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-normal);
+            z-index: 10;
+        }
+        
+        .modal-close:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 60px 40px 40px;
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        
+        .letter-content {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 48px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .letter-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: right;
+            margin-top: 40px;
+        }
+        
+        /* ========== FEATURES GRID ========== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 80px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition-bounce);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: white;
+        }
+        
+        .feature-desc {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+        }
+        
+        /* ========== MEMORIES SECTION ========== */
+        .memories-section {
+            margin: 80px 0;
+        }
+        
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        
+        .memory-card {
+            height: 300px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .memory-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+        
+        .memory-card:hover .memory-image {
+            transform: scale(1.1);
+        }
+        
+        .memory-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 32px 24px 24px;
+            transform: translateY(100%);
+            transition: var(--transition-normal);
+        }
+        
+        .memory-card:hover .memory-overlay {
+            transform: translateY(0);
+        }
+        
+        .memory-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: white;
+        }
+        
+        .memory-desc {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* ========== MUSIC PLAYER ========== */
+        .music-player {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            transition: var(--transition-normal);
+        }
+        
+        .music-player:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .player-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-normal);
+        }
+        
+        .player-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .player-info {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            text-align: center;
+            padding: 80px 0 40px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: var(--gradient-primary);
+        }
+        
+        .footer-heart {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        .footer-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: white;
+            margin: 40px 0;
+        }
+        
+        .footer-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .header-title { font-size: 3rem; }
+            .main-layout { gap: 24px; }
+            .promise-day-banner { padding: 24px; }
+            .banner-content { flex-direction: column; text-align: center; }
+            .letters-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .memories-grid { grid-template-columns: repeat(2, 1fr); }
+            .music-player { bottom: 16px; right: 16px; padding: 12px 20px; }
+            .letter-notification { width: calc(100vw - 32px); right: 16px; }
+        }
+        
+        @media (max-width: 480px) {
+            .header-title { font-size: 2.5rem; }
+            .container { padding: 0 16px; }
+            .promise-day-banner { padding: 20px; }
+            .date-item { min-width: 80px; padding: 12px; }
+            .date-number { font-size: 2rem; }
+            .memories-grid { grid-template-columns: 1fr; }
+            .music-player { flex-direction: column; border-radius: var(--radius-lg); }
+        }
+        
+        /* ========== UTILITY CLASSES ========== */
+        .success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="background-layer"></div>
+    <div class="background-noise"></div>
+    <div class="background-glow"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">HAPPY PROMISE DAY</div>
+            <h1 class="header-title">My Eternal Vows to You</h1>
+            <p class="header-subtitle">
+                Today, on Promise Day, I renew my eternal commitment to you, Shaniya. 
+                Each vow is a thread in the tapestry of our forever love story.
+            </p>
+        </header>
+        
+        <!-- Promise Day Banner -->
+        <div class="promise-day-banner">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h2>Adarsh & Shaniya</h2>
+                    <p>Celebrating Promise Day Together</p>
+                </div>
+                <div class="banner-date">
+                    <div class="date-item">
+                        <div class="date-number">12</div>
+                        <div class="date-label">February</div>
+                    </div>
+                    <div class="date-item">
+                        <div class="date-number">∞</div>
+                        <div class="date-label">Promises</div>
+                    </div>
+                    <div class="date-item">
+                        <div class="date-number">100%</div>
+                        <div class="date-label">Love</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Love Card -->
+                <div class="love-card">
+                    <div class="animated-heart">
+                        <div class="heart-main"></div>
+                        <div class="heart-glow"></div>
+                    </div>
+                    <div class="names">Adarsh ❤️ Shaniya</div>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 24px;">
+                        Two hearts, one soul, forever intertwined in love's eternal dance.
+                    </p>
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">∞</div>
+                            <div class="stat-label">Promises</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Devotion</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Commitment</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Eternal</div>
+                            <div class="stat-label">Love</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise Generator -->
+                <div class="promise-generator">
+                    <div class="generator-header">
+                        <i class="fas fa-feather-alt"></i>
+                        <h3>Create Your Promise</h3>
+                        <p style="color: rgba(255, 255, 255, 0.7);">
+                            Write a personal promise to Shaniya
+                        </p>
+                    </div>
+                    
+                    <textarea 
+                        class="promise-input" 
+                        id="promiseInput" 
+                        placeholder="My dearest Shaniya, I promise with all my heart to...">
+                    </textarea>
+                    
+                    <button class="btn btn-primary" id="savePromiseBtn">
+                        <i class="fas fa-heart-circle-check"></i>
+                        Save This Promise Forever
+                    </button>
+                    
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i>
+                        Promise saved in our eternal love story!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Letters Section -->
+            <div class="letters-section">
+                <div class="section-header">
+                    <h2 class="section-title">Sacred Promise Letters</h2>
+                    <p class="section-subtitle">
+                        Handwritten vows from my heart to yours, Shaniya. 
+                        Each letter contains eternal promises of love, devotion, and forever.
+                    </p>
+                </div>
+                
+                <div class="letters-grid" id="lettersGrid">
+                    <!-- Letters will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 class="feature-title">Memory Lane</h3>
+                <p class="feature-desc">
+                    Relive our precious moments together, from our first hello to our forever promises.
+                </p>
+                <button class="btn btn-primary" id="memoriesBtn">
+                    Explore Memories
+                </button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-timeline"></i>
+                </div>
+                <h3 class="feature-title">Love Timeline</h3>
+                <p class="feature-desc">
+                    Journey through our love story, from the first spark to the eternal flame.
+                </p>
+                <button class="btn btn-primary" id="timelineBtn">
+                    View Timeline
+                </button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star-and-crescent"></i>
+                </div>
+                <h3 class="feature-title">Future Dreams</h3>
+                <p class="feature-desc">
+                    Dream with me about the beautiful future we'll build together, hand in hand.
+                </p>
+                <button class="btn btn-primary" id="dreamsBtn">
+                    Dream Together
+                </button>
+            </div>
+        </div>
+        
+        <!-- Memories Section -->
+        <div class="memories-section">
+            <div class="section-header">
+                <h2 class="section-title">Our Precious Memories</h2>
+                <p class="section-subtitle">
+                    Each memory with you is a treasure I hold close to my heart. 
+                    Hover over any memory to relive the magic.
+                </p>
+            </div>
+            
+            <div class="memories-grid" id="memoriesGrid">
+                <!-- Memories will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-heart">
+            <i class="fas fa-heart"></i>
+        </div>
+        <h2 class="footer-title">Forever & Always</h2>
+        <p class="footer-text">
+            I promise to love you more with each sunrise, cherish you more with each sunset, 
+            and hold you closer with each heartbeat. You are my forever promise, Shaniya.
+        </p>
+        <div class="footer-names">Adarsh ❤️ Shaniya</div>
+        <p class="footer-text">
+            Created with infinite love for the most special person in my life.<br>
+            © Promise Day 2026 | Eternal Love Story
+        </p>
+    </footer>
+    
+    <!-- Modal -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="player-btn" id="playBtn">
+            <i class="fas fa-play" id="playIcon"></i>
+        </button>
+        <div class="player-info">Our Love Song</div>
+        <audio id="bgMusic" loop>
+            <source src="Wham! - Last Christmas (Lyrics).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Letter Notification Container -->
+    <div id="letterNotificationContainer"></div>
+
+    <script>
+        // ========== CONFIGURATION ==========
+        const CONFIG = {
+            herName: "Shaniya",
+            myName: "Adarsh",
+            today: new Date().toLocaleDateString('en-US', { 
+                month: 'long', 
+                day: 'numeric', 
+                year: 'numeric' 
+            })
+        };
+
+        // ========== HANDWRITTEN LETTER NOTIFICATIONS ==========
+        const letterNotifications = [
+            {
+                id: 1,
+                title: "Morning Thought",
+                content: "Good morning, my love. Just wanted to remind you that you're the first thought in my mind when I wake and the last before I sleep. Every day with you feels like a blessing.",
+                signature: "Forever Yours, Adarsh",
+                date: "Today"
+            },
+            {
+                id: 2,
+                title: "Promise Reminder",
+                content: "Shaniya, I promise to always be your safe place. A shelter from any storm, a harbor in rough seas, and the calm in your chaos. You'll never have to face anything alone.",
+                signature: "Your Protector, Adarsh",
+                date: "Always"
+            },
+            {
+                id: 3,
+                title: "Simple Truth",
+                content: "The most beautiful thing about you isn't just your smile, but the way it makes me feel. Like the world makes sense when you're in it. Like I've found my home.",
+                signature: "Adoringly, Adarsh",
+                date: "Every Day"
+            },
+            {
+                id: 4,
+                title: "Future Dream",
+                content: "I can't wait to grow old with you. To share sunsets and morning coffee, to laugh at the same jokes, to build a lifetime of memories, one beautiful day at a time.",
+                signature: "Your Future, Adarsh",
+                date: "Tomorrow & Beyond"
+            },
+            {
+                id: 5,
+                title: "Heart's Whisper",
+                content: "Sometimes I just sit and think about how lucky I am to have found you. In a world of billions, our paths crossed. That's not coincidence—that's destiny.",
+                signature: "Your Destiny, Adarsh",
+                date: "Forever"
+            },
+            {
+                id: 6,
+                title: "Promise Day Special",
+                content: "On this Promise Day, I want you to know that my commitment to you isn't just for today. It's for every sunrise, every moonlit night, and every moment in between.",
+                signature: "Eternally Yours, Adarsh",
+                date: "Promise Day"
+            },
+            {
+                id: 7,
+                title: "Secret Admirer",
+                content: "I notice the little things about you. The way you tilt your head when you're thinking, how your eyes sparkle when you laugh, the kindness in your every action.",
+                signature: "Your Admirer, Adarsh",
+                date: "Always Watching"
+            },
+            {
+                id: 8,
+                title: "Love Note",
+                content: "If love had a color, it would be the shade of your smile. If it had a sound, it would be your laughter. If it had a home, it would be right here with you.",
+                signature: "Lovingly, Adarsh",
+                date: "This Moment"
+            }
+        ];
+
+        // ========== MAIN LETTERS ==========
+        const letters = [
+            {
+                id: 1,
+                title: "Promise of Eternal Love",
+                icon: "fas fa-infinity",
+                words: 328,
+                date: "Forever",
+                preview: "My love for you is infinite, Shaniya. This promise has no end, no boundaries...",
+                content: `My Dearest Shaniya,<br><br>
+
+                As I write these words on this sacred Promise Day, my heart overflows with emotions that no language can fully capture. Yet I try, because you deserve to know the depth of what I feel for you.<br><br>
+
+                I promise to love you eternally—not just in this lifetime, but in every lifetime that follows. My love for you transcends time itself. It existed before we met and will continue long after our earthly journey ends. You are not just my present; you are my forever.<br><br>
+
+                I promise to see you—truly see you—in all your beautiful complexity. To notice the way your eyes sparkle when you laugh, the thoughtful pauses in your conversations, the gentle strength in your spirit. I promise to be present, not just physically but with my whole being, attuned to the music of your soul.<br><br>
+
+                I promise to grow with you. Not as two separate entities moving in parallel, but as intertwined vines reaching for the same sun. We will weather storms together, celebrate sunshine together, and become better versions of ourselves because of each other.<br><br>
+
+                This is my sacred vow to you, Shaniya—written not in ink that fades, but in the eternal language of a heart that has found its home.`,
+                signature: "Forever Yours, Adarsh"
+            },
+            {
+                id: 2,
+                title: "Promise of Unwavering Support",
+                icon: "fas fa-hands-helping",
+                words: 315,
+                date: "Always",
+                preview: "I will be your rock, your shelter, your unwavering support through every storm...",
+                content: `My Beloved Shaniya,<br><br>
+
+                In a world of uncertainty and change, I make you this solemn promise: I will be your constant. When life's storms rage and the ground beneath you feels unsteady, I will be your anchor—firm, reliable, unmoving.<br><br>
+
+                I promise to support your dreams as if they were my own. When you reach for the stars, I will be your ladder. When you face challenges, I will be your strength. When you doubt yourself, I will be your belief. Your victories will be my greatest joys, and your struggles will be battles I fight alongside you.<br><br>
+
+                I promise to create a safe haven for you—a place where you can shed all masks, express all emotions, and be completely, authentically yourself. In my presence, your vulnerability will be honored, your tears will be sacred, and your truth will always find a welcoming ear.<br><br>
+
+                I promise to stand beside you through all seasons of life. Through the spring of new beginnings, the summer of abundance, the autumn of change, and the winter of reflection. I will not merely endure these seasons with you; I will cherish them with you, learn from them with you, grow through them with you.<br><br>
+
+                My support for you is unconditional and eternal. It does not waver with mood or circumstance. It is as fundamental to my being as breathing, as constant as the northern star.`,
+                signature: "Always Your Support, Adarsh"
+            },
+            {
+                id: 3,
+                title: "Promise of Growth Together",
+                icon: "fas fa-seedling",
+                words: 342,
+                date: "Every Day",
+                preview: "I vow to grow with you, to evolve together into our best possible selves...",
+                content: `My Growing Love, Shaniya,<br><br>
+
+                I promise you growth—not the solitary, lonely kind, but the beautiful, intertwined growth of two souls choosing to evolve together. We will be like ancient redwoods in a shared grove, our roots deeply entwined beneath the surface, drawing strength from the same earth, while our branches reach for different patches of sky.<br><br>
+
+                I promise to celebrate your growth even when it surprises me. When you discover new passions, develop new skills, or evolve in ways I hadn't anticipated, I will cheer you on with genuine enthusiasm. Your expansion does not threaten our connection; it enriches it.<br><br>
+
+                I promise to grow myself for you and for us. I will work daily to become more patient, more understanding, more compassionate, more worthy of the incredible gift that is your love. I will confront my shadows so they don't darken our light. I will heal my wounds so they don't bleed into our relationship.<br><br>
+
+                I promise that our growth will never be competitive, but always complementary. When you shine brightly, I will not feel diminished; I will be illuminated by your light. When I achieve something meaningful, it will not eclipse your accomplishments; it will add to the collective brightness of our shared journey.<br><br>
+
+                Together, we will become more than the sum of our parts. We will create a synergy where 1 + 1 equals infinity—endless possibilities, boundless potential, a love that multiplies rather than adds.`,
+                signature: "Growing With You, Adarsh"
+            },
+            {
+                id: 4,
+                title: "Promise of Adventure",
+                icon: "fas fa-compass",
+                words: 336,
+                date: "Our Journey",
+                preview: "Let's explore this beautiful world together, finding magic in both grand adventures and simple moments...",
+                content: `My  Partner, Shaniya,<br><br>
+
+                I promise you a lifetime of adventure—not necessarily of climbing distant mountains or crossing exotic oceans (though we may do those things too), but of discovering the extraordinary hidden within the ordinary, of finding magic in mundane moments.<br><br>
+
+                I promise to adventure with you through the landscape of each other's souls. We will explore the valleys of each other's vulnerabilities, scale the peaks of each other's passions, navigate the rivers of each other's emotions, and camp beneath the stars of each other's dreams. This internal exploration will be our greatest journey.<br><br>
+
+                I promise to say "yes" to spontaneous adventures—to midnight conversations that last until sunrise, to unplanned road trips with terrible singing, to trying foods we can't pronounce, to dancing in the living room when no music is playing. I promise to cultivate curiosity about your interests and participate in your joys with genuine enthusiasm.<br><br>
+
+                I promise to adventure through challenges with you, viewing obstacles not as roadblocks but as detours that might lead us to unexpected beauty. When we face difficulties, we will approach them as explorers facing uncharted territory—with teamwork, trust, and the understanding that navigating tough terrain together often leads to the strongest bonds.<br><br>
+
+                Most importantly, I promise that our greatest adventure will be building a life together—creating traditions, establishing a home, weaving a shared story that becomes our legacy. Every step of this adventure will be taken hand-in-hand with you.`,
+                signature: "Your Eternal Adventure Mate, Adarsh"
+            },
+             {
+                id: 5,
+                title: "Personal Promise",
+                icon: "fas fa-seedling",
+                words: 342,
+                date: "Every Day",
+                preview: "I vow to grow with you, to evolve together into our best possible selves...",
+                content: `My Growing Love, Shaniya,<br><br>
+
+               My Dearest Shaniya,
+
+On this Promise Day, I found myself staring at a blank page, wondering how to fit an eternity of feelings into a few simple words. Promises are easy to make when the sun is shining and we are standing right next to each other, but I know that our reality is different. Our reality is measured in miles, in time zones, and in the glowing screen of a phone late at night.
+
+So, my first promise to you is patience. I know the distance hurts. I know there are nights when you just want a hug, and I hate that I can’t be there to give it to you instantly. But I promise you that no matter how frustrating the network gets, or how much the silence of the room echoes, I am not going anywhere. I promise to wait for you, to work for you, and to count down the seconds until the distance between us is zero.
+
+I look back at August 30th, the day you chose me, and I am still struck by how lucky I am. You didn’t just ask for a relationship; you gave me a purpose. Because of that, I promise to never stop wooing you. I promise that even ten, twenty, or fifty years from now, I will still look at you with the same awe I felt when we first started this journey. I promise to keep dating you, to keep trying, and to never let "us" become just a habit.
+
+You have become my most beautiful addiction. I am addicted to your laugh, your kindness, and the way you make me want to be a better man. I promise to be your safe space—the person you can run to when the world gets too loud. I promise to support your dreams as if they were my own and to hold your heart with the gentlest hands.
+
+I am yours, Shaniya. Today, tomorrow, and for every sunrise after that.
+
+Happy Promise Day, my love.
+
+Forever Yours, Adarsh`,
+                signature: "Growing With You, Adarsh"
+            },
+        ];
+
+        const memories = [
+            {
+                title: "First Meeting",
+                desc: "The moment my universe found its center",
+                color: "linear-gradient(135deg, #FF3366, #FF6699)"
+            },
+            {
+                title: "First Laugh Together",
+                desc: "When your laughter became my favorite melody",
+                color: "linear-gradient(135deg, #6B21A8, #9333EA)"
+            },
+            {
+                title: "Our First Promise",
+                desc: "The beginning of forever",
+                color: "linear-gradient(135deg, #FFD166, #FF9E6D)"
+            },
+            {
+                title: "Shared Dreams",
+                desc: "Planning a future brighter than stars",
+                color: "linear-gradient(135deg, #06D6A0, #118AB2)"
+            },
+            {
+                title: "Quiet Moments",
+                desc: "Silence filled with understanding",
+                color: "linear-gradient(135deg, #EF476F, #FF6B6B)"
+            },
+            {
+                title: "Future Adventures",
+                desc: "All the tomorrows waiting for us",
+                color: "linear-gradient(135deg, #7209B7, #3A0CA3)"
+            }
+        ];
+
+        // ========== DOM ELEMENTS ==========
+        const elements = {
+            lettersGrid: document.getElementById('lettersGrid'),
+            memoriesGrid: document.getElementById('memoriesGrid'),
+            letterModal: document.getElementById('letterModal'),
+            closeModal: document.getElementById('closeModal'),
+            modalBody: document.getElementById('modalBody'),
+            playBtn: document.getElementById('playBtn'),
+            playIcon: document.getElementById('playIcon'),
+            bgMusic: document.getElementById('bgMusic'),
+            promiseInput: document.getElementById('promiseInput'),
+            savePromiseBtn: document.getElementById('savePromiseBtn'),
+            successMessage: document.getElementById('successMessage'),
+            floatingElements: document.getElementById('floatingElements'),
+            memoriesBtn: document.getElementById('memoriesBtn'),
+            timelineBtn: document.getElementById('timelineBtn'),
+            dreamsBtn: document.getElementById('dreamsBtn'),
+            letterNotificationContainer: document.getElementById('letterNotificationContainer')
+        };
+
+        // ========== STATE MANAGEMENT ==========
+        let shownNotifications = new Set();
+        let currentNotification = null;
+        let notificationInterval = null;
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Initializing Promise Day Website...');
+            
+            initFloatingElements();
+            initLetters();
+            initMemories();
+            initMusicPlayer();
+            initEventListeners();
+            initTypedText();
+            
+            // Start celebration
+            setTimeout(() => {
+                celebratePromiseDay();
+                // Start showing handwritten letter notifications
+                startLetterNotifications();
+            }, 1000);
+            
+            console.log('✅ Website initialized successfully!');
+        });
+
+        // ========== HANDWRITTEN LETTER NOTIFICATION SYSTEM ==========
+        function startLetterNotifications() {
+            // Show first notification after 3 seconds
+            setTimeout(() => {
+                showRandomLetterNotification();
+            }, 3000);
+            
+            // Set up interval to show notifications every 2-3 minutes
+            notificationInterval = setInterval(() => {
+                showRandomLetterNotification();
+            }, 120000 + Math.random() * 60000); // 2-3 minutes
+            
+            console.log('💌 Letter notification system started');
+        }
+
+        function showRandomLetterNotification() {
+            // Don't show if there's already a notification
+            if (currentNotification) return;
+            
+            // Get a random notification that hasn't been shown recently
+            const availableNotifications = letterNotifications.filter(n => !shownNotifications.has(n.id));
+            
+            if (availableNotifications.length === 0) {
+                // Reset shown notifications if all have been shown
+                shownNotifications.clear();
+                showRandomLetterNotification();
+                return;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableNotifications.length);
+            const notification = availableNotifications[randomIndex];
+            
+            // Mark as shown
+            shownNotifications.add(notification.id);
+            
+            // Create and show the notification
+            createLetterNotification(notification);
+            
+            console.log(`📨 Showing letter notification: ${notification.title}`);
+        }
+
+        function createLetterNotification(notification) {
+            // Create notification element
+            const notificationEl = document.createElement('div');
+            notificationEl.className = 'letter-notification';
+            notificationEl.id = `letter-notification-${notification.id}`;
+            
+            notificationEl.innerHTML = `
+                <div class="letter-notification-header">
+                    <div class="letter-notification-title">
+                        <i class="fas fa-heart" style="margin-right: 8px;"></i>${notification.title}
+                    </div>
+                    <button class="letter-notification-close" onclick="closeLetterNotification(${notification.id})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="letter-notification-body">
+                    <div class="letter-notification-content">${notification.content}</div>
+                    <div class="letter-notification-signature">${notification.signature}</div>
+                </div>
+                <div class="letter-notification-footer">
+                    <div class="letter-notification-date">${notification.date}</div>
+                    <button class="letter-notification-save" onclick="saveLetterNotification(${notification.id})">
+                        <i class="fas fa-bookmark"></i> Save This Note
+                    </button>
+                </div>
+            `;
+            
+            elements.letterNotificationContainer.appendChild(notificationEl);
+            currentNotification = notificationEl;
+            
+            // Animate in
+            setTimeout(() => {
+                notificationEl.classList.add('show');
+                createNotificationHearts();
+                
+                // Auto-close after 15 seconds
+                setTimeout(() => {
+                    if (currentNotification === notificationEl) {
+                        closeLetterNotification(notification.id);
+                    }
+                }, 15000);
+            }, 10);
+            
+            return notificationEl;
+        }
+
+        // Global functions for onclick handlers
+        window.closeLetterNotification = function(id) {
+            const notificationEl = document.getElementById(`letter-notification-${id}`);
+            if (!notificationEl) return;
+            
+            notificationEl.classList.remove('show');
+            
+            // Wait for animation to complete before removing
+            setTimeout(() => {
+                if (notificationEl.parentNode) {
+                    notificationEl.parentNode.removeChild(notificationEl);
+                }
+                currentNotification = null;
+            }, 600);
+        };
+
+        window.saveLetterNotification = function(id) {
+            const notification = letterNotifications.find(n => n.id === id);
+            if (!notification) return;
+            
+            // Create a saved letter from the notification
+            const savedLetter = {
+                id: letters.length + 100 + id, // Offset to avoid conflict with main letters
+                title: `Saved Note: ${notification.title}`,
+                icon: "fas fa-bookmark",
+                words: countWords(notification.content),
+                date: "Saved Today",
+                preview: notification.content.substring(0, 100) + "...",
+                content: `My Dearest ${CONFIG.herName},<br><br>${notification.content}<br><br>This special note was saved because it perfectly captures how I feel about you.`,
+                signature: notification.signature
+            };
+            
+            // Add to letters
+            letters.push(savedLetter);
+            initLetters();
+            
+            // Show celebration
+            createConfetti();
+            createHeartsExplosion();
+            
+            // Close the notification
+            closeLetterNotification(id);
+            
+            console.log(`💾 Saved letter notification: ${notification.title}`);
+        };
+
+        function createNotificationHearts() {
+            // Create floating hearts from the notification
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 100);
+            }
+        }
+
+        // ========== FLOATING ELEMENTS ==========
+        function initFloatingElements() {
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                createFloatingHeart();
+            }
+            
+            // Add more hearts periodically
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createFloatingHeart();
+                }
+            }, 3000);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            
+            const size = Math.random() * 24 + 16;
+            const duration = Math.random() * 15 + 20;
+            const delay = Math.random() * 20;
+            
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.color = getRandomColor();
+            
+            elements.floatingElements.appendChild(heart);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, (duration + delay) * 1000);
+        }
+
+        function getRandomColor() {
+            const colors = ['#FF3366', '#FF6699', '#FFD166', '#6B21A8', '#EF476F'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // ========== LETTERS ==========
+        function initLetters() {
+            elements.lettersGrid.innerHTML = '';
+            
+            letters.forEach(letter => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.innerHTML = `
+                    <div class="letter-icon">
+                        <i class="${letter.icon}"></i>
+                    </div>
+                    <h3 class="letter-title">${letter.title}</h3>
+                    <p class="letter-preview">${letter.preview}</p>
+                    <div class="letter-meta">
+                        <span><i class="fas fa-font"></i> ${letter.words} words</span>
+                        <span><i class="fas fa-calendar"></i> ${letter.date}</span>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => openLetter(letter));
+                elements.lettersGrid.appendChild(card);
+            });
+        }
+
+        function openLetter(letter) {
+            elements.modalBody.innerHTML = `
+                <h2 class="modal-title">${letter.title}</h2>
+                <div class="letter-content">${letter.content}</div>
+                <div class="letter-signature">${letter.signature}</div>
+                <div style="margin-top: 40px; display: flex; gap: 16px; justify-content: center;">
+                    <button class="btn btn-primary" id="readAloudBtn" style="width: auto;">
+                        <i class="fas fa-volume-up"></i> Read Aloud
+                    </button>
+                    <button class="btn btn-primary" id="saveLetterBtn" style="width: auto; background: var(--gradient-gold);">
+                        <i class="fas fa-download"></i> Save Letter
+                    </button>
+                </div>
+            `;
+            
+            elements.letterModal.style.display = 'flex';
+            
+            // Add event listeners to modal buttons
+            document.getElementById('readAloudBtn')?.addEventListener('click', () => {
+                // Instead of alert, show a letter notification
+                showRandomLetterNotification();
+                createHeartsExplosion();
+            });
+            
+            document.getElementById('saveLetterBtn')?.addEventListener('click', () => {
+                // Instead of alert, show a letter notification
+                showRandomLetterNotification();
+                createConfetti();
+            });
+            
+            // Create effects
+            createConfetti();
+            createHeartsExplosion();
+        }
+
+        // ========== MEMORIES ==========
+        function initMemories() {
+            elements.memoriesGrid.innerHTML = '';
+            
+            memories.forEach((memory, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = `
+                    <div class="memory-image" style="background: ${memory.color};"></div>
+                    <div class="memory-overlay">
+                        <h4 class="memory-title">${memory.title}</h4>
+                        <p class="memory-desc">${memory.desc}</p>
+                        <p style="margin-top: 8px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.6);">
+                            Memory #${index + 1} • ${CONFIG.today}
+                        </p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    // Instead of alert, show a letter notification about the memory
+                    const memoryNotification = {
+                        id: 1000 + index,
+                        title: `Memory: ${memory.title}`,
+                        content: `Remembering "${memory.title}" - ${memory.desc}. This memory is forever cherished in my heart, ${CONFIG.herName}.`,
+                        signature: "Always Remembering, Adarsh",
+                        date: "Today"
+                    };
+                    
+                    // Temporarily add to notifications and show
+                    letterNotifications.push(memoryNotification);
+                    createLetterNotification(memoryNotification);
+                    letterNotifications.pop(); // Remove it so it doesn't show again
+                    
+                    createHeartsExplosion();
+                });
+                
+                elements.memoriesGrid.appendChild(card);
+            });
+        }
+
+        // ========== MUSIC PLAYER ==========
+        function initMusicPlayer() {
+            let isPlaying = false;
+            
+            elements.playBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    elements.bgMusic.pause();
+                    elements.playIcon.className = 'fas fa-play';
+                } else {
+                    elements.bgMusic.play().catch(e => {
+                        console.log('Audio play failed:', e);
+                        // Instead of alert, show a letter notification
+                        const musicNotification = {
+                            id: 999,
+                            title: "Music Note",
+                            content: `Click anywhere on the page to enable our love song, then click play again to hear our special melody, ${CONFIG.herName}.`,
+                            signature: "Your Maestro, Adarsh",
+                            date: "Now Playing"
+                        };
+                        createLetterNotification(musicNotification);
+                    });
+                    elements.playIcon.className = 'fas fa-pause';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Enable audio on first user interaction
+            const enableAudio = () => {
+                elements.bgMusic.volume = 0.5;
+                document.removeEventListener('click', enableAudio);
+            };
+            document.addEventListener('click', enableAudio);
+        }
+
+        // ========== PROMISE GENERATOR ==========
+        function initEventListeners() {
+            // Close modal
+            elements.closeModal.addEventListener('click', () => {
+                elements.letterModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            elements.letterModal.addEventListener('click', (e) => {
+                if (e.target === elements.letterModal) {
+                    elements.letterModal.style.display = 'none';
+                }
+            });
+            
+            // Save custom promise
+            elements.savePromiseBtn.addEventListener('click', saveCustomPromise);
+            
+            // Feature buttons - instead of alerts, show letter notifications
+            elements.memoriesBtn.addEventListener('click', () => {
+                document.querySelector('.memories-section').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                const memoryNote = {
+                    id: 2001,
+                    title: "Memory Lane",
+                    content: `Let's walk down memory lane together, ${CONFIG.herName}. Each memory with you is a precious gem in the treasure chest of my heart.`,
+                    signature: "Your Memory Keeper, Adarsh",
+                    date: "Today"
+                };
+                createLetterNotification(memoryNote);
+                
+                createHeartsExplosion();
+            });
+            
+            elements.timelineBtn.addEventListener('click', () => {
+                const timelineNote = {
+                    id: 2002,
+                    title: "Our Love Timeline",
+                    content: `Our love story is my favorite timeline. From our first hello to our forever promises, every chapter is written with love.`,
+                    signature: "Your Storyteller, Adarsh",
+                    date: "All Chapters"
+                };
+                createLetterNotification(timelineNote);
+                
+                createConfetti();
+            });
+            
+            elements.dreamsBtn.addEventListener('click', () => {
+                const dreamsNote = {
+                    id: 2003,
+                    title: "Future Dreams",
+                    content: `Let's dream together about our beautiful future. A home filled with love, laughter, and countless tomorrows holding hands.`,
+                    signature: "Your Dream Partner, Adarsh",
+                    date: "Tomorrow & Beyond"
+                };
+                createLetterNotification(dreamsNote);
+                
+                createConfetti();
+            });
+            
+            // Click effects
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.btn') || e.target.closest('.letter-card') || e.target.closest('.memory-card')) {
+                    createClickHearts(e.clientX, e.clientY);
+                }
+            });
+            
+            // Secret feature: triple click for surprise
+            let clickCount = 0;
+            let lastClick = 0;
+            
+            document.addEventListener('dblclick', (e) => {
+                const now = Date.now();
+                if (now - lastClick < 1000) {
+                    clickCount++;
+                    if (clickCount >= 2) {
+                        showSecretSurprise();
+                        clickCount = 0;
+                    }
+                } else {
+                    clickCount = 1;
+                }
+                lastClick = now;
+            });
+        }
+
+        function saveCustomPromise() {
+            const promiseText = elements.promiseInput.value.trim();
+            
+            if (promiseText.length < 10) {
+                // Instead of alert, show a letter notification
+                const errorNote = {
+                    id: 3001,
+                    title: "Promise Too Short",
+                    content: `Please write a meaningful promise for ${CONFIG.herName}! My heart wants to hear your deepest vows and most sincere commitments.`,
+                    signature: "Waiting Patiently, Adarsh",
+                    date: "Now"
+                };
+                createLetterNotification(errorNote);
+                return;
+            }
+            
+            // Create new letter
+            const newLetter = {
+                id: letters.length + 1,
+                title: "Personal Promise",
+                icon: "fas fa-feather-alt",
+                words: countWords(promiseText),
+                date: "Today",
+                preview: promiseText.substring(0, 100) + "...",
+                content: `My Dearest ${CONFIG.herName},<br><br>${promiseText.replace(/\n/g, '<br><br>')}<br><br>This is my personal promise to you, made from the deepest part of my heart on this Promise Day.`,
+                signature: `With all my love, ${CONFIG.myName}`
+            };
+            
+            // Add to letters
+            letters.push(newLetter);
+            initLetters();
+            
+            // Show success with letter notification instead of success message
+            const successNote = {
+                id: 3002,
+                title: "Promise Saved!",
+                content: `Your beautiful promise has been saved in our eternal love story, ${CONFIG.herName}. It's now part of our forever collection.`,
+                signature: "Forever Grateful, Adarsh",
+                date: "Saved Today"
+            };
+            createLetterNotification(successNote);
+            
+            elements.promiseInput.value = '';
+            
+            // Celebration
+            createConfetti();
+            createHeartsExplosion();
+        }
+
+        function countWords(text) {
+            return text.split(/\s+/).filter(word => word.length > 0).length;
+        }
+
+        // ========== EFFECTS ==========
+        function createConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FF3366', '#FF6699', '#FFD166', '#6B21A8'],
+                    shapes: ['circle', 'heart']
+                });
+            }
+        }
+
+        function createHeartsExplosion() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createFloatingHeart(), i * 100);
+            }
+        }
+
+        function createClickHearts(x, y) {
+            for (let i = 0; i < 3; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.position = 'fixed';
+                heart.style.color = getRandomColor();
+                heart.style.fontSize = '24px';
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+                heart.style.opacity = '0.9';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                heart.style.transform = 'translate(-50%, -50%)';
+                
+                document.body.appendChild(heart);
+                
+                // Animate
+                if (typeof anime !== 'undefined') {
+                    anime({
+                        targets: heart,
+                        translateX: anime.random(-100, 100),
+                        translateY: anime.random(-100, -200),
+                        rotate: anime.random(-180, 180),
+                        scale: [1, 0],
+                        opacity: [0.9, 0],
+                        duration: 1200,
+                        easing: 'easeOutQuad',
+                        complete: () => heart.remove()
+                    });
+                }
+            }
+        }
+
+        // ========== PROMISE DAY CELEBRATION ==========
+        function celebratePromiseDay() {
+            // Update header subtitle
+            const subtitle = document.querySelector('.header-subtitle');
+            subtitle.innerHTML = `
+                <span style="color: var(--accent); font-weight: 600;">HAPPY PROMISE DAY, ${CONFIG.herName.toUpperCase()}!</span><br><br>
+                Today and every day, I renew my eternal vows to you with more passion than the day before. 
+                You are the greatest promise I've ever made and the most beautiful one I'll ever keep.
+            `;
+            
+            // Big celebration
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createConfetti(), i * 500);
+            }
+            
+            createHeartsExplosion();
+            
+            // Show welcome letter notification instead of popup
+            setTimeout(() => {
+                const welcomeNotification = {
+                    id: 0,
+                    title: "Happy Promise Day!",
+                    content: `Welcome to our Promise Day celebration, ${CONFIG.herName}! This is a special day to renew our vows and celebrate our eternal love. I've written these letters just for you.`,
+                    signature: "Your Loving Adarsh",
+                    date: "Promise Day"
+                };
+                createLetterNotification(welcomeNotification);
+            }, 1500);
+        }
+
+        // ========== SECRET SURPRISE ==========
+        function showSecretSurprise() {
+            const secretNote = {
+                id: 9999,
+                title: "Secret Surprise! 💝",
+                content: `${CONFIG.herName}, no matter how many promises I make, they all mean one thing: I am forever yours. This website is just a small token of my infinite love for you.`,
+                signature: "Eternally Devoted, Adarsh",
+                date: "Always & Forever"
+            };
+            createLetterNotification(secretNote);
+            
+            // Mega celebration
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 150,
+                        angle: 90,
+                        spread: 100,
+                        origin: { x: Math.random(), y: Math.random() * 0.5 },
+                        colors: ['#FF3366', '#FF6699', '#FFD166', '#6B21A8', '#EF476F'],
+                        shapes: ['circle', 'heart', 'star']
+                    });
+                }, i * 100);
+            }
+        }
+
+        // ========== TYPED TEXT EFFECT ==========
+        function initTypedText() {
+            if (typeof Typed !== 'undefined') {
+                // Create element for typed text if needed
+                const typedContainer = document.querySelector('.header-subtitle');
+                if (!typedContainer) return;
+                
+                const originalText = typedContainer.innerHTML;
+                
+                // Add typed effect after initial text
+                setTimeout(() => {
+                    typedContainer.innerHTML += '<br><br><span id="typed" style="color: var(--accent);"></span>';
+                    
+                    new Typed('#typed', {
+                        strings: [
+                            `Every promise I make to you, ${CONFIG.herName}, is eternal`,
+                            `Your love is my greatest blessing`,
+                            `I choose you today, tomorrow, and forever`,
+                            `With you, every moment is precious`
+                        ],
+                        typeSpeed: 50,
+                        backSpeed: 30,
+                        backDelay: 2000,
+                        startDelay: 1000,
+                        loop: true,
+                        showCursor: true,
+                        cursorChar: '|'
+                    });
+                }, 3000);
+            }
+        }
+
+        // ========== DEBUGGING HELPERS ==========
+        window.debug = {
+            showLetterNotification: () => showRandomLetterNotification(),
+            createConfetti,
+            createHeartsExplosion,
+            saveCustomPromise: () => {
+                elements.promiseInput.value = "I promise to love you more with each passing day, to cherish every moment with you, and to build a beautiful future together.";
+                saveCustomPromise();
+            }
+        };
+
+        console.log('✨ Website ready! Try window.debug to test features.');
+    </script>
+</body>
+</html>
